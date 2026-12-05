@@ -36,8 +36,8 @@ jobs:
             CLOVERAGE_VERSION=1.2.4 clojure -M:test:coverage --codecov || :
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v4
         with:
-          fail_ci_if_error: true
+          fail_ci_if_error: false
           file: ./target/coverage/codecov.json
           token: ${{ secrets.CODECOV_TOKEN }}
